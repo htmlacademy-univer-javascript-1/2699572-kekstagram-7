@@ -54,3 +54,9 @@ function checkMeeting(startDay, endDay, startMeeting, duration) {
 
   return (meetingStart >= dayStart && meetingEnd <= dayEnd);
 }
+
+
+checkLength('строка', 10);
+isPalindrome('топот');
+extractDigits('123');
+checkMeeting('08:00', '17:30', '09:00', 60);
