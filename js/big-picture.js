@@ -1,3 +1,5 @@
+const COMMENTS_STEP = 5;
+
 const bigPicture = document.querySelector('.big-picture');
 
 const bigPictureImg = bigPicture.querySelector('.big-picture__img img');
@@ -13,6 +15,9 @@ const bigPictureCancel = bigPicture.querySelector('.big-picture__cancel');
 
 const commentTemplate = socialComments.querySelector('.social__comment');
 
+let currentComments = [];
+let shownComments = 0;
+
 const createCommentElement = (comment) => {
   const commentElement = commentTemplate.cloneNode(true);
 
@@ -27,16 +32,39 @@ const createCommentElement = (comment) => {
   return commentElement;
 };
 
-const renderComments = (comments) => {
+const updateCommentsCount = () => {
+  socialCommentCount.firstChild.textContent = `${shownComments} из `;
+  commentsCount.textContent = currentComments.length;
+};
+
+const renderComments = () => {
+  const nextComments = currentComments.slice(
+    shownComments,
+    shownComments + COMMENTS_STEP
+  );
+
   const fragment = document.createDocumentFragment();
 
-  comments.forEach((comment) => {
+  nextComments.forEach((comment) => {
     fragment.appendChild(createCommentElement(comment));
   });
 
-  socialComments.innerHTML = '';
   socialComments.appendChild(fragment);
+
+  shownComments += nextComments.length;
+
+  updateCommentsCount();
+
+  if (shownComments >= currentComments.length) {
+    commentsLoader.classList.add('hidden');
+  } else {
+    commentsLoader.classList.remove('hidden');
+  }
 };
+
+function onCommentsLoaderClick() {
+  renderComments();
+}
 
 function closeBigPicture() {
   bigPicture.classList.add('hidden');
@@ -56,28 +84,29 @@ function onDocumentKeydown(evt) {
   }
 }
 
-
 const openBigPicture = (photo) => {
   bigPictureImg.src = photo.url;
   bigPictureImg.alt = photo.description;
 
   likesCount.textContent = photo.likes;
-  commentsCount.textContent = photo.comments.length;
-
   socialCaption.textContent = photo.description;
 
-  renderComments(photo.comments);
+  currentComments = photo.comments;
+  shownComments = 0;
 
-  socialCommentCount.classList.add('hidden');
-  commentsLoader.classList.add('hidden');
+  socialComments.textContent = '';
+
+  renderComments();
+
+  socialCommentCount.classList.remove('hidden');
 
   bigPicture.classList.remove('hidden');
-
   document.body.classList.add('modal-open');
 
   document.addEventListener('keydown', onDocumentKeydown);
 };
 
 bigPictureCancel.addEventListener('click', onBigPictureCancelClick);
+commentsLoader.addEventListener('click', onCommentsLoaderClick);
 
 export { openBigPicture };
