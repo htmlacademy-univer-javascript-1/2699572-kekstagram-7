@@ -7,7 +7,6 @@ const imgUploadOverlay = imgUploadForm.querySelector('.img-upload__overlay');
 const cancelButton = imgUploadForm.querySelector('.img-upload__cancel');
 
 const hashtagsField = imgUploadForm.querySelector('.text__hashtags');
-const commentField = imgUploadForm.querySelector('.text__description');
 
 const getHashtags = (value) => value.trim().split(/\s+/).filter(Boolean);
 
@@ -98,13 +97,15 @@ function onCancelButtonClick(evt) {
 
 function onDocumentKeydown(evt) {
   if (evt.key === 'Escape') {
-    closeUploadForm();
-  }
-}
+    const isTextFieldFocused = document.activeElement.matches(
+      '.text__hashtags, .text__description'
+    );
 
-function onTextFieldKeydown(evt) {
-  if (evt.key === 'Escape') {
-    evt.stopPropagation();
+    if (isTextFieldFocused) {
+      return;
+    }
+
+    closeUploadForm();
   }
 }
 
@@ -119,9 +120,6 @@ function onUploadFormSubmit(evt) {
 const initForm = () => {
   fileInput.addEventListener('change', onFileInputChange);
   cancelButton.addEventListener('click', onCancelButtonClick);
-
-  hashtagsField.addEventListener('keydown', onTextFieldKeydown);
-  commentField.addEventListener('keydown', onTextFieldKeydown);
 
   imgUploadForm.addEventListener('submit', onUploadFormSubmit);
 };
