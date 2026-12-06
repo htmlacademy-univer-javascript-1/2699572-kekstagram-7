@@ -1,3 +1,6 @@
+import {resetScale} from './scale.js';
+import {resetEffects} from './effects.js';
+
 const MAX_HASHTAGS_COUNT = 5;
 const HASHTAG_PATTERN = /^#[a-zа-яё0-9]{1,19}$/i;
 
@@ -73,6 +76,8 @@ const resetUploadForm = () => {
   fileInput.value = '';
 
   pristine.reset();
+  resetScale();
+  resetEffects();
 };
 
 const closeUploadForm = () => {
