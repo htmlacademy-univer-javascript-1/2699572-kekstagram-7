@@ -1,18 +1,30 @@
-import {createPhoto} from './data.js';
+import {getData} from './api.js';
 import {renderPictures} from './render-pictures.js';
 import {initForm} from './form.js';
 import {initScale} from './scale.js';
 import {initEffects} from './effects.js';
 
-const PHOTO_COUNT = 25;
+const showDataError = () => {
+  const errorMessage = document.createElement('div');
 
-const photos = [];
+  errorMessage.classList.add('data-error');
+  errorMessage.textContent = 'Не удалось загрузить фотографии. Попробуйте обновить страницу.';
 
-for (let i = 1; i <= PHOTO_COUNT; i++) {
-  photos.push(createPhoto(i));
-}
+  document.body.append(errorMessage);
 
-renderPictures(photos);
+  setTimeout(() => {
+    errorMessage.remove();
+  }, 5000);
+};
+
+getData()
+  .then((photos) => {
+    renderPictures(photos);
+  })
+  .catch(() => {
+    showDataError();
+  });
+
 initScale();
 initEffects();
 initForm();
