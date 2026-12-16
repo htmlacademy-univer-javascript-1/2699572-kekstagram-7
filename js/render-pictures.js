@@ -1,4 +1,4 @@
-import { openBigPicture } from './big-picture.js';
+import {openBigPicture} from './big-picture.js';
 
 const pictureTemplate = document.querySelector('#picture').content;
 const picturesContainer = document.querySelector('.pictures');
@@ -31,4 +31,10 @@ const renderPictures = (photos) => {
   picturesContainer.appendChild(fragment);
 };
 
-export { renderPictures };
+const removePictures = () => {
+  const pictures = picturesContainer.querySelectorAll('.picture');
+
+  pictures.forEach((picture) => picture.remove());
+};
+
+export {renderPictures, removePictures};

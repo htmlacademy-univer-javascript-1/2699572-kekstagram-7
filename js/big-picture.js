@@ -1,3 +1,5 @@
+import {isEscapeKey} from './util.js';
+
 const COMMENTS_STEP = 5;
 
 const bigPicture = document.querySelector('.big-picture');
@@ -79,7 +81,7 @@ function onBigPictureCancelClick(evt) {
 }
 
 function onDocumentKeydown(evt) {
-  if (evt.key === 'Escape') {
+  if (isEscapeKey(evt)) {
     closeBigPicture();
   }
 }
@@ -109,4 +111,4 @@ const openBigPicture = (photo) => {
 bigPictureCancel.addEventListener('click', onBigPictureCancelClick);
 commentsLoader.addEventListener('click', onCommentsLoaderClick);
 
-export { openBigPicture };
+export {openBigPicture};

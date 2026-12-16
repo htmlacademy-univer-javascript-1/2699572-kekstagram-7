@@ -1,6 +1,7 @@
 import {resetScale} from './scale.js';
 import {resetEffects} from './effects.js';
 import {sendData} from './api.js';
+import {isEscapeKey} from './util.js';
 
 const MAX_HASHTAGS_COUNT = 5;
 const HASHTAG_PATTERN = /^#[a-zа-яё0-9]{1,19}$/i;
@@ -142,7 +143,7 @@ const unblockSubmitButton = () => {
 };
 
 function onMessageKeydown(evt) {
-  if (evt.key === 'Escape') {
+  if (isEscapeKey(evt)) {
     closeMessage();
   }
 }
@@ -159,7 +160,7 @@ function onCancelButtonClick(evt) {
 }
 
 function onDocumentKeydown(evt) {
-  if (evt.key === 'Escape') {
+  if (isEscapeKey(evt)) {
     const isTextFieldFocused = document.activeElement.matches(
       '.text__hashtags, .text__description'
     );
