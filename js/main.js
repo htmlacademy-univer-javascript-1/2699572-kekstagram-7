@@ -3,6 +3,7 @@ import {renderPictures} from './render-pictures.js';
 import {initForm} from './form.js';
 import {initScale} from './scale.js';
 import {initEffects} from './effects.js';
+import {initFilters} from './filters.js';
 
 const showDataError = () => {
   const errorMessage = document.createElement('div');
@@ -20,6 +21,7 @@ const showDataError = () => {
 getData()
   .then((photos) => {
     renderPictures(photos);
+    initFilters(photos);
   })
   .catch(() => {
     showDataError();
