@@ -1195,7 +1195,7 @@ main {
   top: 0;
   right: 0;
   bottom: 0;
-  z-index: 1;
+  z-index: 4;
 
   background-color: rgba(0, 0, 0, 0.8);
 }
@@ -1394,4 +1394,18 @@ main {
 
 .hidden {
   display: none;
+}
+
+/* Сообщение об ошибке загрузки фотографий */
+.data-error {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 5;
+
+  padding: 15px;
+  background-color: #c62828;
+  color: #ffffff;
+  text-align: center;
 }

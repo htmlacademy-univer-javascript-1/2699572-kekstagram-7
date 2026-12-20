@@ -48,20 +48,19 @@ const renderComments = () => {
   const fragment = document.createDocumentFragment();
 
   nextComments.forEach((comment) => {
-    fragment.appendChild(createCommentElement(comment));
+    fragment.append(createCommentElement(comment));
   });
 
-  socialComments.appendChild(fragment);
+  socialComments.append(fragment);
 
   shownComments += nextComments.length;
 
   updateCommentsCount();
 
-  if (shownComments >= currentComments.length) {
-    commentsLoader.classList.add('hidden');
-  } else {
-    commentsLoader.classList.remove('hidden');
-  }
+  commentsLoader.classList.toggle(
+    'hidden',
+    shownComments >= currentComments.length
+  );
 };
 
 function onCommentsLoaderClick() {
@@ -73,6 +72,8 @@ function closeBigPicture() {
   document.body.classList.remove('modal-open');
 
   document.removeEventListener('keydown', onDocumentKeydown);
+  bigPictureCancel.removeEventListener('click', onBigPictureCancelClick);
+  commentsLoader.removeEventListener('click', onCommentsLoaderClick);
 }
 
 function onBigPictureCancelClick(evt) {
@@ -106,9 +107,8 @@ const openBigPicture = (photo) => {
   document.body.classList.add('modal-open');
 
   document.addEventListener('keydown', onDocumentKeydown);
+  bigPictureCancel.addEventListener('click', onBigPictureCancelClick);
+  commentsLoader.addEventListener('click', onCommentsLoaderClick);
 };
-
-bigPictureCancel.addEventListener('click', onBigPictureCancelClick);
-commentsLoader.addEventListener('click', onCommentsLoaderClick);
 
 export {openBigPicture};
