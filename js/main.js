@@ -1,9 +1,10 @@
 import {getData} from './api.js';
 import {renderPictures} from './render-pictures.js';
 import {initForm} from './form.js';
-import {initScale} from './scale.js';
 import {initEffects} from './effects.js';
 import {initFilters} from './filters.js';
+
+const ERROR_MESSAGE_TIMEOUT = 5000;
 
 const showDataError = () => {
   const errorMessage = document.createElement('div');
@@ -15,7 +16,7 @@ const showDataError = () => {
 
   setTimeout(() => {
     errorMessage.remove();
-  }, 5000);
+  }, ERROR_MESSAGE_TIMEOUT);
 };
 
 getData()
@@ -27,6 +28,5 @@ getData()
     showDataError();
   });
 
-initScale();
 initEffects();
 initForm();

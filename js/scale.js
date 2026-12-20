@@ -1,19 +1,19 @@
+import {previewImage} from './upload-elements.js';
+
 const SCALE_STEP = 25;
 const SCALE_MIN = 25;
 const SCALE_MAX = 100;
-const SCALE_DEFAULT = 100;
+const SCALE_DEFAULT = SCALE_MAX;
 
 const scaleSmaller = document.querySelector('.scale__control--smaller');
 const scaleBigger = document.querySelector('.scale__control--bigger');
 const scaleValue = document.querySelector('.scale__control--value');
 
-const previewImage = document.querySelector('.img-upload__preview img');
-
 let currentScale = SCALE_DEFAULT;
 
 const updateScale = () => {
   scaleValue.value = `${currentScale}%`;
-  previewImage.style.transform = `scale(${currentScale / 100})`;
+  previewImage.style.transform = `scale(${currentScale / SCALE_MAX})`;
 };
 
 const onScaleBiggerClick = () => {
@@ -35,11 +35,15 @@ const resetScale = () => {
   updateScale();
 };
 
-const initScale = () => {
+const addScaleListeners = () => {
+  resetScale();
   scaleBigger.addEventListener('click', onScaleBiggerClick);
   scaleSmaller.addEventListener('click', onScaleSmallerClick);
-
-  resetScale();
 };
 
-export {initScale, resetScale};
+const removeScaleListeners = () => {
+  scaleBigger.removeEventListener('click', onScaleBiggerClick);
+  scaleSmaller.removeEventListener('click', onScaleSmallerClick);
+};
+
+export {addScaleListeners, removeScaleListeners, resetScale};
