@@ -12,10 +12,16 @@ const imgUploadOverlay = imgUploadForm.querySelector('.img-upload__overlay');
 const cancelButton = imgUploadForm.querySelector('.img-upload__cancel');
 const submitButton = imgUploadForm.querySelector('.img-upload__submit');
 
+const previewImage = imgUploadForm.querySelector('.img-upload__preview img');
+const effectPreviews = imgUploadForm.querySelectorAll('.effects__preview');
+const defaultPreviewSrc = previewImage.src;
+
 const hashtagsField = imgUploadForm.querySelector('.text__hashtags');
 
 const successTemplate = document.querySelector('#success');
 const errorTemplate = document.querySelector('#error');
+
+let currentObjectUrl = null;
 
 const getHashtags = (value) => value.trim().split(/\s+/).filter(Boolean);
 
@@ -70,6 +76,33 @@ pristine.addValidator(
   false
 );
 
+const setPreviewImage = (file) => {
+  if (currentObjectUrl) {
+    URL.revokeObjectURL(currentObjectUrl);
+  }
+
+  currentObjectUrl = URL.createObjectURL(file);
+
+  previewImage.src = currentObjectUrl;
+
+  effectPreviews.forEach((effectPreview) => {
+    effectPreview.style.backgroundImage = `url("${currentObjectUrl}")`;
+  });
+};
+
+const resetPreviewImage = () => {
+  if (currentObjectUrl) {
+    URL.revokeObjectURL(currentObjectUrl);
+    currentObjectUrl = null;
+  }
+
+  previewImage.src = defaultPreviewSrc;
+
+  effectPreviews.forEach((effectPreview) => {
+    effectPreview.style.removeProperty('background-image');
+  });
+};
+
 const openUploadForm = () => {
   imgUploadOverlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
@@ -81,6 +114,7 @@ const resetUploadForm = () => {
   imgUploadForm.reset();
   fileInput.value = '';
 
+  resetPreviewImage();
   pristine.reset();
   resetScale();
   resetEffects();
@@ -149,7 +183,9 @@ function onMessageKeydown(evt) {
 }
 
 function onFileInputChange() {
-  if (fileInput.files.length > 0) {
+  const file = fileInput.files[0];
+  if (file) {
+    setPreviewImage(file);
     openUploadForm();
   }
 }
