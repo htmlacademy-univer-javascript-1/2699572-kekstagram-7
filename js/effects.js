@@ -1,4 +1,4 @@
-import {previewImage} from './upload-elements.js';
+import {previewImage, uploadForm} from './upload-elements.js';
 
 const EFFECTS = {
   none: {
@@ -47,11 +47,11 @@ const EFFECTS = {
 
 const DEFAULT_EFFECT = 'none';
 
-const effectsList = document.querySelector('.effects__list');
+const effectsList = uploadForm.querySelector('.effects__list');
 const originalEffect = effectsList.querySelector('#effect-none');
-const effectLevel = document.querySelector('.img-upload__effect-level');
-const effectLevelValue = document.querySelector('.effect-level__value');
-const effectLevelSlider = document.querySelector('.effect-level__slider');
+const effectLevel = uploadForm.querySelector('.img-upload__effect-level');
+const effectLevelValue = uploadForm.querySelector('.effect-level__value');
+const effectLevelSlider = uploadForm.querySelector('.effect-level__slider');
 
 let currentEffect = DEFAULT_EFFECT;
 
